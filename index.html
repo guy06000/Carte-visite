@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guy VANMEERHAEGHE - Carte de visite</title>
+    <title>Guy VANMEERHAEGHE</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         * {
@@ -13,8 +13,8 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fff;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -23,254 +23,247 @@
         }
 
         .container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+            display: flex;
             gap: 40px;
-            max-width: 900px;
+            max-width: 1000px;
+            width: 100%;
             align-items: center;
+        }
+
+        .qr-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #qrcode {
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        #qrcode img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .qr-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
         }
 
         .card {
-            background: white;
-            border-radius: 12px;
+            background: #fff;
             padding: 40px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-            animation: slideIn 0.6s ease-out;
+            max-width: 400px;
         }
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .card-header {
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 20px;
-            margin-bottom: 25px;
-        }
-
-        .card-name {
+        .name {
             font-size: 28px;
             font-weight: 700;
-            color: #333;
-            margin-bottom: 5px;
+            color: #1a1a1a;
+            margin-bottom: 4px;
         }
 
-        .card-company {
-            font-size: 16px;
-            color: #667eea;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .card-info {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            margin-bottom: 30px;
-        }
-
-        .info-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .info-icon {
-            font-size: 20px;
-            color: #667eea;
-            min-width: 24px;
-        }
-
-        .info-label {
+        .company {
             font-size: 12px;
             color: #999;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            display: block;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .info-label {
+            font-size: 10px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
         }
 
         .info-value {
             font-size: 15px;
-            color: #333;
+            color: #1a1a1a;
             font-weight: 500;
-            display: block;
         }
 
-        .button-group {
+        .actions {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             flex-direction: column;
         }
 
         .btn {
             padding: 12px 24px;
             border: none;
-            border-radius: 8px;
-            font-size: 14px;
+            border-radius: 4px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            transition: all 0.3s ease;
-            text-align: center;
+            letter-spacing: 0.8px;
+            transition: all 0.2s ease;
             text-decoration: none;
             display: inline-block;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #1a1a1a;
             color: white;
         }
 
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-primary:active {
-            transform: translateY(0);
+            background: #333;
         }
 
         .btn-secondary {
             background: #f0f0f0;
-            color: #333;
-            border: 2px solid #667eea;
+            color: #1a1a1a;
+            border: 1px solid #e5e5e5;
         }
 
         .btn-secondary:hover {
-            background: #667eea;
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        .qr-section {
-            background: white;
-            border-radius: 12px;
-            padding: 40px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            animation: slideIn 0.6s ease-out 0.2s both;
-        }
-
-        .qr-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 20px;
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        #qrcode {
-            padding: 20px;
-            background: white;
-            border-radius: 8px;
-        }
-
-        .qr-subtitle {
-            font-size: 12px;
-            color: #999;
-            margin-top: 20px;
-            text-align: center;
+            background: #e5e5e5;
         }
 
         @media (max-width: 768px) {
             .container {
-                grid-template-columns: 1fr;
-                gap: 20px;
+                flex-direction: column-reverse;
+                gap: 30px;
             }
 
-            .card-name {
+            .card {
+                padding: 30px;
+                max-width: 100%;
+            }
+
+            .name {
                 font-size: 24px;
             }
 
-            .button-group {
-                flex-direction: row;
+            .btn {
+                padding: 11px 20px;
+                font-size: 11px;
+            }
+
+            #qrcode {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                gap: 20px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .name {
+                font-size: 20px;
+                margin-bottom: 2px;
+            }
+
+            .company {
+                font-size: 11px;
+                margin-bottom: 20px;
+                padding-bottom: 15px;
+            }
+
+            .info-list {
+                gap: 16px;
+                margin-bottom: 20px;
+            }
+
+            .info-value {
+                font-size: 14px;
+            }
+
+            .actions {
+                gap: 8px;
             }
 
             .btn {
-                flex: 1;
+                padding: 10px 16px;
+                font-size: 11px;
+            }
+
+            #qrcode {
+                padding: 15px;
+            }
+
+            .qr-label {
+                font-size: 11px;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="card">
-            <div class="card-header">
-                <div class="card-name">Guy VANMEERHAEGHE</div>
-                <div class="card-company">I&G</div>
-            </div>
-
-            <div class="card-info">
-                <div class="info-item">
-                    <span class="info-icon">📱</span>
-                    <div>
-                        <span class="info-label">Téléphone</span>
-                        <span class="info-value">06.14.05.37.21</span>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <span class="info-icon">✉️</span>
-                    <div>
-                        <span class="info-label">Email</span>
-                        <span class="info-value">guy.ietg@gmail.com</span>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <span class="info-icon">🏢</span>
-                    <div>
-                        <span class="info-label">Société</span>
-                        <span class="info-value">I&G</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="button-group">
-                <button class="btn btn-primary" onclick="downloadVCard()">
-                    📥 Enregistrer en Contact
-                </button>
-                <button class="btn btn-secondary" onclick="copyEmail()">
-                    📋 Copier l'Email
-                </button>
-            </div>
+        <div class="qr-box">
+            <div id="qrcode"></div>
+            <div class="qr-label">Scanner le QR Code</div>
         </div>
 
-        <div class="qr-section">
-            <div class="qr-title">Scanner ce QR Code</div>
-            <div id="qrcode"></div>
-            <div class="qr-subtitle">Scannez avec votre téléphone<br>pour voir cette carte</div>
+        <div class="card">
+            <div class="name">Guy VANMEERHAEGHE</div>
+            <div class="company">I&G</div>
+
+            <div class="info-list">
+                <div class="info-row">
+                    <div class="info-label">Téléphone</div>
+                    <div class="info-value">06.14.05.37.21</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Email</div>
+                    <div class="info-value">guy.ietg@gmail.com</div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="downloadVCard()">Ajouter au contact</button>
+                <button class="btn btn-secondary" onclick="copyEmail()">Copier l'email</button>
+            </div>
         </div>
     </div>
 
     <script>
-        // Générer le QR code
-        // Remplace l'URL par celle de ton dépôt GitHub Pages quand tu seras prêt
         const qrUrl = window.location.href;
         new QRCode(document.getElementById("qrcode"), {
             text: qrUrl,
-            width: 250,
-            height: 250,
-            colorDark: "#667eea",
+            width: 220,
+            height: 220,
+            colorDark: "#1a1a1a",
             colorLight: "#ffffff",
             correctLevel: QRCode.CorrectLevel.H
         });
 
-        // Fonction pour télécharger la vCard
         function downloadVCard() {
             const vCard = `BEGIN:VCARD
 VERSION:3.0
@@ -292,7 +285,6 @@ END:VCARD`;
             document.body.removeChild(a);
         }
 
-        // Fonction pour copier l'email
         function copyEmail() {
             const email = 'guy.ietg@gmail.com';
             navigator.clipboard.writeText(email).then(() => {
